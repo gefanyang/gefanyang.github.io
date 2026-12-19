@@ -1,5 +1,5 @@
 ---
-type IconName = "scholar" | "cv" | "github" | "linkedin";
+type IconName = "scholar" | "github" | "linkedin";
 
 interface Props {
   href: string;
@@ -16,12 +16,6 @@ const { href, label, icon } = Astro.props;
       <>
         <path d="M12 3 1.8 11.2 12 19.4l10.2-8.2L12 3Zm0 3.1 5.9 4.7L12 15.5l-5.9-4.7L12 6.1Z" />
         <path d="M5.5 13.7V18c1.8 1.9 4 2.9 6.5 2.9s4.7-1 6.5-2.9v-4.3L12 18.9l-6.5-5.2Z" />
-      </>
-    )}
-    {icon === "cv" && (
-      <>
-        <path d="M7 2.75h7.7L19 7.05v14.2H7V2.75Zm7 1.9v3.1h3.1L14 4.65Z" />
-        <path d="M9.4 11.1h7.2v1.4H9.4v-1.4Zm0 3h7.2v1.4H9.4v-1.4Zm0 3h4.8v1.4H9.4v-1.4Z" />
       </>
     )}
     {icon === "github" && (

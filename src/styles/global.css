@@ -91,21 +91,6 @@ strong {
   text-align: center;
 }
 
-.avatar {
-  display: inline-block;
-  border-radius: 9999px;
-}
-
-.avatar img {
-  display: block;
-  width: 45%;
-  min-width: 120px;
-  height: auto;
-  margin: 0 auto;
-  padding: 20px;
-  border-radius: 9999px;
-}
-
 .position {
   margin: 0;
   font-size: 1.1rem;
