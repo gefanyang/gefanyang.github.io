@@ -1,0 +1,10 @@
+---
+import type { NewsItem } from "../data/news";
+interface Props { item: NewsItem }
+const { item } = Astro.props;
+---
+
+<li class="news-item">
+  <time datetime={item.publishedAt}>{item.date}</time>
+  <p>{item.prefix}{item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}{item.venue ? ` was accepted to ${item.venue}` : ""}.</p>
+</li>

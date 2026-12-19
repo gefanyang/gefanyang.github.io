@@ -1,42 +1,29 @@
 ---
-import { preprints, publications } from "../data/publications";
+import { preprints, publications, type Publication } from "../data/publications";
+import { profile } from "../data/profile";
 import PublicationItem from "./PublicationItem.astro";
 
-const newestFirst = <T extends { publishedAt: string }>(items: T[]) =>
-  [...items].sort((left, right) => right.publishedAt.localeCompare(left.publishedAt));
-
+const sortDate = (item: Publication) =>
+  "publishedAt" in item ? item.publishedAt : item.eventDate;
+const newestFirst = (items: Publication[]) =>
+  [...items].sort((left, right) => sortDate(right).localeCompare(sortDate(left)));
 const sortedPublications = newestFirst(publications);
-const topPublications = sortedPublications.slice(0, 3);
-const remainingPublications = sortedPublications.slice(3);
 const sortedPreprints = newestFirst(preprints);
 ---
 
 <section class="publication-section" aria-labelledby="publications">
-  <h2 id="publications" class="publication-section-title">Publications</h2>
-
-  <div class="publications">
-    <ol class="bibliography">
-      {topPublications.map((publication) => <PublicationItem publication={publication} />)}
-    </ol>
+  <div class="publication-heading">
+    <h1 id="publications">Publications</h1>
+    <a href={profile.googleScholar} target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
   </div>
-
-  <details class="publication-overflow" data-overflow>
-    <summary aria-label="Show remaining publications">...</summary>
-    <ol class="bibliography">
-      {remainingPublications.map((publication) => <PublicationItem publication={publication} />)}
-    </ol>
-    <button class="overflow-collapse" type="button" data-collapse>Collapse</button>
-  </details>
+  <ol class="bibliography">
+    {sortedPublications.map((publication) => <PublicationItem publication={publication} />)}
+  </ol>
 </section>
 
 <section class="publication-section" aria-labelledby="preprints">
   <h2 id="preprints" class="publication-section-title">Preprints</h2>
-
-  <details class="publication-overflow" data-overflow>
-    <summary aria-label="Show preprints">...</summary>
-    <ol class="bibliography">
-      {sortedPreprints.map((publication) => <PublicationItem publication={publication} />)}
-    </ol>
-    <button class="overflow-collapse" type="button" data-collapse>Collapse</button>
-  </details>
+  <ol class="bibliography">
+    {sortedPreprints.map((publication) => <PublicationItem publication={publication} />)}
+  </ol>
 </section>

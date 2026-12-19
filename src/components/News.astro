@@ -1,9 +1,10 @@
 ---
 import { news } from "../data/news";
+import NewsItem from "./NewsItem.astro";
 
 const sortedNews = [...news].sort((left, right) => right.publishedAt.localeCompare(left.publishedAt));
-const topNews = sortedNews.slice(0, 3);
-const remainingNews = sortedNews.slice(3);
+const topNews = sortedNews.slice(0, 4);
+const remainingNews = sortedNews.slice(4);
 ---
 
 <section class="news" aria-labelledby="news-heading">
@@ -11,28 +12,14 @@ const remainingNews = sortedNews.slice(3);
 
   <div class="news-timeline">
     <ol class="news-list">
-      {topNews.map((item) => (
-        <li class="news-item">
-          <time>{item.date}</time>
-          <p>
-            <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a> was accepted to {item.venue}.
-          </p>
-        </li>
-      ))}
+      {topNews.map((item) => <NewsItem item={item} />)}
     </ol>
 
     {remainingNews.length > 0 && (
       <details class="news-overflow" data-overflow>
-        <summary aria-label="Show older news">...</summary>
+        <summary aria-label="Show older news">Older news <span aria-hidden="true">↓</span></summary>
         <ol class="news-list">
-          {remainingNews.map((item) => (
-            <li class="news-item">
-              <time>{item.date}</time>
-              <p>
-                <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a> was accepted to {item.venue}.
-              </p>
-            </li>
-          ))}
+          {remainingNews.map((item) => <NewsItem item={item} />)}
         </ol>
         <button class="overflow-collapse" type="button" data-collapse>Collapse</button>
       </details>

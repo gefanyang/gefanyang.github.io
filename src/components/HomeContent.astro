@@ -1,26 +1,23 @@
 ---
-import Publications from "./Publications.astro";
+import News from "./News.astro";
 ---
 
-<main class="content">
+<main class="content" id="main-content">
   <section aria-labelledby="about-me">
     <h2 id="about-me">About Me</h2>
     <p>
-      I am a Ph.D. student at the Department of Computer Science, University of Copenhagen,
+      I am a machine learning researcher at{" "}
+      <a href="https://www.kairosmaterials.com" target="_blank" rel="noopener noreferrer">Kairos Materials</a>,
+      working on developing generative models and statistical methods for generating new materials.
+    </p>
+    <p>
+      I received my PhD in computer science from the University of Copenhagen,
       under the supervision of{" "}
       <a href="https://researchprofiles.ku.dk/en/persons/stefan-horst-sommer" target="_blank" rel="noopener noreferrer">Prof. Stefan Sommer</a>.
-      My research interests are in the statistical machine learning and stochastic processes.
+      Before that, I received my master's degree in physics from the University of Copenhagen
+      and my bachelor's degree in applied physics from Nankai University.
     </p>
   </section>
 
-  <section aria-labelledby="research-areas">
-    <h2 id="research-areas">Research Areas</h2>
-    <ul>
-      <li><strong>Statistical machine learning:</strong> Bayesian inference, parameter estimations.</li>
-      <li><strong>Stochastic Processes:</strong> diffusion processes, stochastic differential equations.</li>
-      <li><strong>Deep Learning:</strong> diffusion models, neural differential equations.</li>
-    </ul>
-  </section>
-
-  <Publications />
+  <News />
 </main>

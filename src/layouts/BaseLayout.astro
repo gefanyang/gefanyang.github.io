@@ -1,6 +1,20 @@
 ---
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import "../styles/global.css";
 import { profile } from "../data/profile";
+
+// Preserve the calendar month in the committer's own offset.
+const committedAt = existsSync(".git")
+  ? execFileSync("git", ["show", "-s", "--format=%cI", "HEAD"], { encoding: "utf8" }).trim()
+  : process.env.SOURCE_COMMIT_DATE;
+if (!committedAt || !/^\d{4}-(0[1-9]|1[0-2])-\d{2}T/.test(committedAt)) {
+  throw new Error("Build from Git or provide SOURCE_COMMIT_DATE from git show -s --format=%cI HEAD");
+}
+const yearMonth = committedAt.slice(0, 7);
+const updated = new Intl.DateTimeFormat("en-US", {
+  month: "long", year: "numeric", timeZone: "UTC",
+}).format(new Date(yearMonth + "-01T00:00:00Z"));
 
 type Props = {
   title?: string;
@@ -11,6 +25,8 @@ const {
   title = `${profile.title} | ${profile.affiliation}`,
   description = profile.description,
 } = Astro.props;
+const isPublications = Astro.url.pathname.replace(/\/$/, "") === "/publications";
+const canonical = new URL(Astro.url.pathname, profile.canonical).href;
 ---
 
 <!doctype html>
@@ -21,13 +37,24 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={profile.keywords} />
-    <link rel="canonical" href={profile.canonical} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" media="(prefers-color-scheme: dark)" href={profile.faviconDark} type="image/png" />
     <link rel="icon" media="(prefers-color-scheme: light)" href={profile.favicon} type="image/png" />
     <link rel="icon" href={profile.favicon} type="image/png" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">Gefan Yang</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current={!isPublications ? "page" : undefined}>Home</a>
+        <a href="/publications/" aria-current={isPublications ? "page" : undefined}>Publications</a>
+      </nav>
+    </header>
     <slot />
+    <footer class="site-footer">
+      Last updated: <time datetime={yearMonth}>{updated}</time>
+    </footer>
     <script>
       document.querySelectorAll("[data-overflow]").forEach((overflow) => {
         const collapseButton = overflow.querySelector("[data-collapse]");

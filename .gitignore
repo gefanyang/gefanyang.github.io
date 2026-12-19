@@ -6,3 +6,11 @@ node_modules/
 dist/
 .astro/
 npm-debug.log*
+
+# macOS Finder metadata
+.DS_Store
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
