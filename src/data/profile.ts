@@ -6,7 +6,7 @@ export const profile = {
     "Gefan Yang, Kairos Materials, foundation models, materials generation, machine learning, stochastic processes, diffusion bridges, University of Copenhagen",
   description:
     "Gefan Yang is a machine learning researcher at Kairos Materials, developing foundation models for generating new materials. He received his PhD in computer science from the University of Copenhagen.",
-  canonical: "https://gefanyang.github.io/",
+  canonical: "https://gefanyang.com/",
   avatar: "/assets/img/profile.png",
   favicon: "/assets/img/favicon.png",
   faviconDark: "/assets/img/favicon-dark.png",

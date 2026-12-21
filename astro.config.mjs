@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://gefanyang.github.io",
+  site: "https://gefanyang.com",
   output: "static",
   vite: {
     plugins: [tailwindcss()],

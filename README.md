@@ -1,6 +1,6 @@
 # Gefan Yang Homepage
 
-Personal academic homepage for <https://gefanyang.github.io>, built with Astro and Tailwind CSS.
+Personal academic homepage for <https://gefanyang.com>, built with Astro and Tailwind CSS.
 
 ## Requirements
 
@@ -56,4 +56,4 @@ npm run preview
 
 ## Deployment
 
-GitHub Actions deploys `dist/` to GitHub Pages on pushes to `main`. The site is configured for the repository root at `https://gefanyang.github.io`, so no Astro `base` path is set.
+GitHub Actions deploys `dist/` to GitHub Pages on pushes to `main`. The site is configured for the repository root at `https://gefanyang.com`, so no Astro `base` path is set.
